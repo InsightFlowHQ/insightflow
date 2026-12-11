@@ -1,0 +1,14 @@
+node_modules/
+data/
+_site/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.env
+.env.*
+
+# tools
+.claude/
+.bugagent/
+.DS_Store

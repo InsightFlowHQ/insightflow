@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightFlow: a SQL workspace with live charts, by Hardik Bansal</title>
+<meta name="description" content="Load your own SQL, CSV or JSON data, write queries in the SQL dialect you know, and watch charts update as you type. Runs on your machine.">
+<meta name="author" content="Hardik Bansal">
+<meta property="og:type" content="website">
+<meta property="og:title" content="InsightFlow: SQL and live charts on your own computer">
+<meta property="og:description" content="Load your data, write SQL, and watch the chart redraw while you type. Free, private, works offline.">
+<meta property="og:image" content="__SITE__/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/brand/mark-square.svg">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="/" aria-label="InsightFlow home">
+    <img src="/brand/mark.svg" alt="" height="28">
+    <span class="wordmark">Insight<b>Flow</b></span>
+  </a>
+  <nav class="links">
+    <a href="#learn">Learn</a>
+    <a href="#import">Import</a>
+    <a href="#dialects">Dialects</a>
+    <a href="#charts">Charts</a>
+    <a href="#everything">Features</a>
+    <a href="#local">Privacy</a>
+  </nav>
+  <div class="nav-cta"><a class="nav-signin" href="https://github.com/InsightFlowHQ/insightflow">GitHub</a><a class="coffee" href="https://buymeacoffee.com/haaardikkk" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>Buy me a coffee</span></a><a class="btn btn-ink small" href="/connect">Get started <span class="arr">&rarr;</span></a></div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="reveal" style="--d:1">Drop in a SQL file.<br>Start asking it <em>questions.</em></h1>
+      <p class="lede reveal" style="--d:2">
+        InsightFlow is the SQL workspace I wanted when I was learning to analyse data. Load a dump from Postgres, MySQL or SQL Server,
+        write queries in the dialect you already know, and watch the chart redraw while you type.
+      </p>
+      <div class="cta-row reveal" style="--d:3">
+        <a class="btn btn-accent" href="/connect">Check it out yourself <span class="arr">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#import">See what it does</a>
+      </div>
+      <p class="fine reveal" style="--d:4"><span>Free and open source. It runs on your computer: no account, and no internet once it is set up.</span> A sample retail dataset is already loaded so you can start clicking straight away.</p>
+    </div>
+
+    <div class="hero-demo reveal" style="--d:2" aria-hidden="true">
+      <div class="window">
+        <div class="win-bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="win-title">Acme Retail &middot; Query 1</span>
+          <span class="win-live"><span class="pulse"></span>Live</span>
+        </div>
+        <div class="win-body">
+          <pre class="code" id="heroCode"></pre>
+          <div class="win-chart"><div id="heroChart"></div><div class="win-caption" id="heroCaption"></div></div>
+        </div>
+      </div>
+      <div class="scribble s1"><span>this redraws as<br>you type</span><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M6 14 C 40 10, 58 28, 60 70" /><path d="M50 58 L60 72 L70 58" /></svg></div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="numbers">
+    <div class="num reveal"><b data-count="12">0</b><span>SQL dialects it understands</span></div>
+    <div class="num reveal" style="--d:1"><b data-count="24">0</b><span>chart types, one click away</span></div>
+    <div class="num reveal" style="--d:2"><b data-count="9">0</b><span>export formats for results</span></div>
+    <div class="num reveal" style="--d:3"><b data-count="258">0</b><span>SQL practice questions, checked as you go</span></div>
+  </section>
+
+  <!-- IMPORT -->
+  <section class="split" id="import">
+    <div class="split-copy">
+      <p class="kicker reveal">01 &mdash; Bring your own data</p>
+      <h2 class="reveal" style="--d:1">Whatever you've got, drag it in.</h2>
+      <p class="reveal" style="--d:2">
+        A <code>mysqldump</code> file, a <code>pg_dump</code> with <code>COPY</code> blocks, a script exported from SQL Server Management Studio,
+        a spreadsheet saved as CSV, a JSON export from some API, or an existing SQLite file. InsightFlow works out what it's looking at,
+        translates it if it needs to, and tells you exactly which statements ran and which didn't.
+      </p>
+      <ul class="ticks reveal" style="--d:3">
+        <li>Detects the SQL dialect of a script on its own</li>
+        <li>Detects column types in CSV and JSON (numbers, dates, booleans, nested JSON)</li>
+        <li>Every dataset is a real database: embedded PostgreSQL&nbsp;18 or SQLite</li>
+        <li>Download it back as a <code>.sql</code> dump or a <code>.sqlite</code> file whenever you like</li>
+      </ul>
+    </div>
+    <div class="split-demo">
+      <div class="import-board" id="importBoard">
+        <div class="files">
+          <div class="file" style="--i:0"><span class="ext sql">SQL</span><span class="fname">shop_orders.sql</span><span class="tag">MySQL</span></div>
+          <div class="file" style="--i:1"><span class="ext sql">SQL</span><span class="fname">helpdesk.sql</span><span class="tag">SQL Server</span></div>
+          <div class="file" style="--i:2"><span class="ext csv">CSV</span><span class="fname">web_sales_2025.csv</span><span class="tag">2,400 rows</span></div>
+          <div class="file" style="--i:3"><span class="ext json">JSON</span><span class="fname">events.json</span><span class="tag">nested</span></div>
+          <div class="file" style="--i:4"><span class="ext db">DB</span><span class="fname">inventory.sqlite</span><span class="tag">SQLite</span></div>
+        </div>
+        <div class="dataset">
+          <div class="ds-head"><span class="badge">PG</span> My analysis</div>
+          <div class="ds-row" style="--i:0"><span class="chk"></span>orders <em>12,640</em></div>
+          <div class="ds-row" style="--i:1"><span class="chk"></span>tickets <em>3,118</em></div>
+          <div class="ds-row" style="--i:2"><span class="chk"></span>web_sales_2025 <em>2,400</em></div>
+          <div class="ds-row" style="--i:3"><span class="chk"></span>events <em>18,902</em></div>
+          <div class="ds-row" style="--i:4"><span class="chk"></span>stock_levels <em>640</em></div>
+          <div class="ds-foot">5 files &middot; 0 failed &middot; translated from MySQL, SQL Server</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIALECTS -->
+  <section class="split reverse" id="dialects">
+    <div class="split-copy">
+      <p class="kicker reveal">02 &mdash; Write the SQL you already know</p>
+      <h2 class="reveal" style="--d:1">Learned on SQL Server? Type <code>TOP 5</code>. It just works.</h2>
+      <p class="reveal" style="--d:2">
+        Pick a dialect: PostgreSQL, MySQL, MariaDB, SQL Server, Azure SQL, SQLite, Oracle, Snowflake, BigQuery, Redshift, DuckDB or Databricks.
+        Highlighting, formatting, suggestions and keyword casing all follow it. When it doesn't match the dataset's engine,
+        the query is translated before it runs, and you can always open the <b>Translated SQL</b> tab to see what actually ran.
+      </p>
+      <p class="reveal small-note" style="--d:3">Suggestions come from your own data: real table and column names, with their types, ranked by the tables already in your query.</p>
+    </div>
+    <div class="split-demo">
+      <div class="translate" id="translate">
+        <div class="tabs" role="tablist">
+          <button class="on" data-d="0">SQL Server</button><button data-d="1">MySQL</button><button data-d="2">Oracle</button>
+        </div>
+        <pre class="code in" id="trIn"></pre>
+        <div class="tr-arrow"><span>runs on PostgreSQL as</span></div>
+        <pre class="code out" id="trOut"></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARTS (sticky scrollytelling) -->
+  <section class="charts" id="charts">
+    <div class="charts-head">
+      <p class="kicker reveal">03 &mdash; Visualize Data</p>
+      <h2 class="reveal" style="--d:1">Charts that keep up with you.</h2>
+      <p class="reveal" style="--d:2">Hit <b>Visualize Data</b> and a chart opens next to your query. Scroll down to see how it goes.</p>
+    </div>
+    <div class="story">
+      <div class="steps">
+        <article class="step" data-step="0">
+          <span class="step-n">1</span>
+          <h3>Write a SELECT. The chart is already there.</h3>
+          <p>With <b>Live</b> on, whatever query your cursor is in runs in a read-only transaction a moment after you stop typing. Change a <code>GROUP BY</code> and the chart follows.</p>
+        </article>
+        <article class="step" data-step="1">
+          <span class="step-n">2</span>
+          <h3>It picks a sensible chart for you.</h3>
+          <p>Dates and a number become a line. Long category names get horizontal bars, sorted. Two categories and a value become a stacked column or a heatmap. A single row becomes KPI cards.</p>
+        </article>
+        <article class="step" data-step="2">
+          <span class="step-n">3</span>
+          <h3>Or pick one of 24 yourself.</h3>
+          <p>Pie and donut, treemap, sunburst, funnel, waterfall, scatter and bubble, histogram, box plot, radar, gauge, calendar heatmap, Sankey, pivot table&hellip; Every one has settings for fields, aggregation, date grouping, top&nbsp;N, labels and number format.</p>
+        </article>
+        <article class="step" data-step="3">
+          <span class="step-n">4</span>
+          <h3>Take it with you.</h3>
+          <p>Download PNG, high-res PNG, JPEG, SVG, PDF or a self-contained interactive HTML file, or just the chart's data as CSV or JSON. Pin your favourites to a dashboard and export that as one PDF.</p>
+        </article>
+      </div>
+      <div class="sticky">
+        <div class="chart-card">
+          <div class="chart-top"><span class="chart-type" id="storyType">Line</span><span class="win-live"><span class="pulse"></span>Live &middot; <span id="storyRows">48</span> rows</span></div>
+          <pre class="code mini" id="storySql"></pre>
+          <div id="storyChart"></div>
+        </div>
+      </div>
+    </div>
+    <div class="types" id="types"></div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="learn-sec" id="learn">
+    <div class="learn-inner">
+      <div class="learn-copy">
+        <p class="kicker reveal">For students &mdash; Learn</p>
+        <h2 class="reveal" style="--d:1">Learn SQL by doing, on real data.</h2>
+        <p class="reveal" style="--d:2">Twelve lessons, from your first <code>SELECT</code> to window functions, transactions, triggers and JSON. Every lesson comes with its own practice database, so you can start writing queries straight away. Your answer is checked the moment you run it, and nothing you do can damage the data.</p>
+        <ul class="ticks reveal" style="--d:3">
+          <li>258 questions with hints and model solutions</li>
+          <li>Instant checking against the expected result</li>
+          <li>Progress saved on your computer, lesson by lesson</li>
+          <li>Free, all of it</li>
+        </ul>
+        <a class="btn btn-accent reveal" style="--d:4" href="/connect">Start learning <span class="arr">&rarr;</span></a>
+      </div>
+      <div class="learn-demo reveal" style="--d:2" aria-hidden="true">
+        <div class="lesson-list">
+          <div class="lesson done"><span>01</span>SELECT basics<i style="--w:100%"></i></div>
+          <div class="lesson done"><span>02</span>Aggregation &amp; GROUP BY<i style="--w:100%"></i></div>
+          <div class="lesson now"><span>03</span>Joins<i style="--w:62%"></i></div>
+          <div class="lesson"><span>04</span>Subqueries &amp; CTEs<i style="--w:0%"></i></div>
+          <div class="lesson"><span>05</span>Window functions<i style="--w:0%"></i></div>
+          <div class="lesson more">+ 7 more lessons</div>
+        </div>
+        <div class="q-demo">
+          <div class="q-head">Joins &middot; Question 14 of 21</div>
+          <p>List every customer with the total value of their orders, including customers who never ordered.</p>
+          <pre class="code mini">SELECT c.name, COALESCE(SUM(o.total), 0) AS spent
+FROM customers c
+LEFT JOIN orders o USING (customer_id)
+GROUP BY c.name;</pre>
+          <div class="q-ok"><span>&#10003;</span> Correct! <em>Next question &rarr;</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVERYTHING ELSE -->
+  <section class="everything" id="everything">
+    <p class="kicker reveal">04 &mdash; The rest</p>
+    <h2 class="reveal" style="--d:1">All the small things a real database tool needs.</h2>
+    <div class="grid">
+      <div class="card reveal"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><h3>Explorer</h3><p>Tables and views with row counts. Expand one for columns, types and primary/foreign keys. Press &#9654; to preview 100 rows.</p></div>
+      <div class="card reveal" style="--d:1"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><h3>A results grid that behaves</h3><p>Sort, search, page through 50,000 rows, double-click a cell to read all of it. Multiple statements give multiple result tabs.</p></div>
+      <div class="card reveal" style="--d:2"><svg viewBox="0 0 24 24"><path d="M12 16V4m0 12-4-4m4 4 4-4M4 20h16"/></svg><h3>Exports</h3><p>CSV, JSON, JSON Lines, Excel, SQL INSERT statements, Markdown or HTML, or paste straight into a spreadsheet. Big results come straight from the database.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><h3>Safe mode</h3><p>Flip it on and every run is rolled back. Try that <code>DELETE</code> without a <code>WHERE</code> and nothing is lost.</p></div>
+      <div class="card reveal" style="--d:1"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg><h3>A Stop button that stops</h3><p>Each dataset runs in its own worker, so a runaway query can be cancelled instantly, or after the time limit you set.</p></div>
+      <div class="card reveal" style="--d:2"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg><h3>Sessions that survive a refresh</h3><p>Your tabs, queries, results and charts are saved in your browser every 5 minutes, and whenever you press <kbd>Ctrl</kbd>+<kbd>S</kbd>. Close the tab and come back to where you were.</p></div>
+      <div class="card reveal"><svg viewBox="0 0 24 24"><path d="M4 5h7v6H4zM13 5h7v14h-7zM4 13h7v6H4z"/></svg><h3>Dashboards</h3><p>Pin charts with their queries. Refresh them all at once, rearrange their widths, export the lot as PDF or PNG.</p></div>
+      <div class="card reveal" style="--d:1"><svg viewBox="0 0 24 24"><path d="M9 7 4 12l5 5M15 7l5 5-5 5"/></svg><h3>An editor with manners</h3><p>Query tabs, history, formatting, find, go to line, comment toggling, bracket matching, and keywords that capitalise themselves.</p></div>
+      <div class="card reveal" style="--d:2"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><h3>Light and dark</h3><p>Both themes are designed separately, charts included, so colours stay readable in either.</p></div>
+    </div>
+  </section>
+
+  <!-- LOCAL / PRIVACY -->
+  <section class="local" id="local">
+    <div class="local-inner">
+      <div>
+        <p class="kicker light reveal">05 &mdash; Where your data lives</p>
+        <h2 class="reveal" style="--d:1">On your laptop. That's it.</h2>
+        <p class="reveal" style="--d:2">The databases run inside the app: PostgreSQL&nbsp;18 compiled to WebAssembly (PGlite) and SQLite. The server only listens on <code>localhost</code>, refuses requests from other websites, and translation happens locally with sqlglot. Nothing is uploaded anywhere.</p>
+      </div>
+      <dl class="facts reveal" style="--d:2">
+        <div><dt>Engines</dt><dd>PostgreSQL 18 &middot; SQLite 3</dd></div>
+        <div ><dt>Listens on</dt><dd>127.0.0.1:8790 only</dd></div>
+        <div ><dt>Your files</dt><dd>in the folder you choose</dd></div>
+        <div ><dt>Deleted datasets</dt><dd>kept for 30 days</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- SHORTCUTS -->
+  <section class="keys" id="keys">
+    <p class="kicker reveal">06 &mdash; For the keyboard people</p>
+    <div class="key-list">
+      <div class="reveal"><span><kbd>Ctrl</kbd><kbd>Enter</kbd></span>run the statement under the cursor</div>
+      <div class="reveal" style="--d:1"><span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Enter</kbd></span>run everything</div>
+      <div class="reveal" style="--d:2"><span><kbd>Ctrl</kbd><kbd>S</kbd></span>save your session</div>
+      <div class="reveal"><span><kbd>Shift</kbd><kbd>Alt</kbd><kbd>F</kbd></span>format the SQL</div>
+      <div class="reveal" style="--d:1"><span><kbd>Alt</kbd><kbd>V</kbd></span>open Visualize Data</div>
+      <div class="reveal" style="--d:2"><span><kbd>Alt</kbd><kbd>N</kbd></span>new query tab</div>
+    </div>
+  </section>
+
+  <!-- SUPPORT -->
+  <section class="support" id="support">
+    <div class="support-card reveal">
+      <div><h2>Free for everyone.</h2><p>No ads and no account. If InsightFlow saved you an afternoon, a coffee keeps it going.</p></div>
+      <a class="coffee" href="https://buymeacoffee.com/haaardikkk" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>Buy me a coffee</span></a>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final">
+    <h2 class="reveal">Enough reading.<br>Go <em>break</em> something.</h2>
+    <p class="reveal" style="--d:1">There's a sample retail dataset waiting for you, and Safe mode if you're feeling careful.</p>
+    <a class="btn btn-accent big reveal" style="--d:2" href="/connect">Check it out yourself <span class="arr">&rarr;</span></a>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-brand"><img src="/brand/mark.svg" alt="" height="24"><span>Insight<b>Flow</b></span></div>
+  <p>Designed and built by <b>Hardik Bansal</b>.</p>
+  <p class="foot-links"><a href="/connect">Open the app</a><a href="https://buymeacoffee.com/haaardikkk" target="_blank" rel="noopener">Buy me a coffee</a><a href="https://github.com/InsightFlowHQ/insightflow" rel="noopener">GitHub</a><span>&copy; <span id="year">2026</span></span></p>
+</footer>
+
+<script src="/lib/echarts.min.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

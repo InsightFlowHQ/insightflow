@@ -1,0 +1,21 @@
+/* The orange Run button: chunky, with a real "press" when clicked or when Ctrl+Enter runs a query. */
+#btnRun {
+  background: #ff6a2b; color: #16181d; border: 1.5px solid #16181d; border-radius: 8px;
+  box-shadow: 3px 3px 0 #16181d; font-weight: 700; padding: 6px 14px 6px 12px; letter-spacing: .01em;
+  transition: transform .08s ease, box-shadow .08s ease, background .15s;
+}
+#btnRun .i { color: #16181d; }
+#btnRun:hover:not(:disabled) { background: #ff7a40; border-color: #16181d; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #16181d; }
+#btnRun:active:not(:disabled), #btnRun.pressed { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #16181d; }
+#btnRun:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+#btnRun:disabled { opacity: 1; cursor: progress; }
+#btnRun.running { background: repeating-linear-gradient(-45deg, #ff6a2b 0 10px, #ff8a55 10px 20px); background-size: 28px 28px; animation: runStripes .8s linear infinite; transform: translate(2px, 2px); box-shadow: 1px 1px 0 #16181d; font-variant-numeric: tabular-nums; min-width: 128px; justify-content: center; }
+@keyframes runStripes { to { background-position: 28px 0; } }
+:root[data-theme="dark"] #btnRun { border-color: #000; box-shadow: 3px 3px 0 #000; }
+:root[data-theme="dark"] #btnRun:hover:not(:disabled) { box-shadow: 4px 4px 0 #000; }
+:root[data-theme="dark"] #btnRun:active:not(:disabled), :root[data-theme="dark"] #btnRun.pressed, :root[data-theme="dark"] #btnRun.running { box-shadow: 1px 1px 0 #000; }
+
+/* small touches */
+.save-status.flash { animation: savedFlash 1.2s ease; }
+@keyframes savedFlash { 0% { color: var(--green); } 100% { color: var(--muted); } }
+@media (prefers-reduced-motion: reduce) { #btnRun.running { animation: none; } }

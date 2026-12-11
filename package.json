@@ -1,0 +1,38 @@
+{
+  "name": "insightflow",
+  "version": "2.1.0",
+  "description": "A SQL workspace with live charts: load SQL, CSV, JSON or SQLite data, write queries in the dialect you know, and watch charts update as you type.",
+  "license": "MIT",
+  "author": "Hardik Bansal",
+  "homepage": "https://github.com/InsightFlowHQ/insightflow#readme",
+  "site": "https://insightflowhq.github.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/InsightFlowHQ/insightflow.git"
+  },
+  "bugs": "https://github.com/InsightFlowHQ/insightflow/issues",
+  "private": true,
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "type": "commonjs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node start.js",
+    "folder": "node start.js --choose-folder",
+    "backup": "node server/ops.js",
+    "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\"",
+    "test:learn": "node tests/learn-content.mjs",
+    "loadtest": "node tests/load.mjs",
+    "site": "node scripts/build-site.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.16",
+    "codemirror": "^5.65.21",
+    "echarts": "^6.1.0",
+    "jspdf": "^4.2.1",
+    "papaparse": "^5.7.1",
+    "pyodide": "^314.0.8",
+    "sql-formatter": "^15.9.0"
+  }
+}

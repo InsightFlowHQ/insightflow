@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect · InsightFlow</title>
+<meta name="description" content="Set up InsightFlow on your computer with one command.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Set up InsightFlow">
+<meta property="og:description" content="One command, about two minutes.">
+<meta property="og:image" content="__SITE__/brand/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/brand/mark-square.svg">
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/connect.css">
+</head>
+<body class="connect" data-site="__SITE__">
+<header class="nav">
+  <a class="logo" href="/" aria-label="InsightFlow home"><img src="/brand/mark.svg" alt="" height="28"><span class="wordmark">Insight<b>Flow</b></span></a>
+  <div class="nav-cta"><a class="nav-signin" href="https://github.com/InsightFlowHQ/insightflow">GitHub</a><a class="coffee" href="https://buymeacoffee.com/haaardikkk" target="_blank" rel="noopener" aria-label="Buy me a coffee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2.5M13 3v2.5"/></svg><span>Buy me a coffee</span></a></div>
+</header>
+
+<main class="connect-main">
+  <h1>Connect InsightFlow</h1>
+  <p class="lede">It runs on your own computer, so your files stay with you, it's fast, and it works without internet. No account needed.</p>
+
+  <div class="choice" role="tablist" aria-label="Have you set it up before?">
+    <button role="tab" id="tabNew" aria-controls="steps" data-mode="new"><b>Set it up</b><span>First time on this computer</span></button>
+    <button role="tab" id="tabBack" aria-controls="steps" data-mode="back"><b>Already set up</b><span>Start it again and carry on</span></button>
+  </div>
+
+  <ol class="steps" id="steps" role="tabpanel">
+    <li>
+      <h2>Open a terminal</h2>
+      <div class="os" role="group" aria-label="Your computer">
+        <button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="linux">Linux</button>
+      </div>
+      <p data-for="win">Press the <kbd>Windows</kbd> key, type <b>PowerShell</b> and press <kbd>Enter</kbd>.</p>
+      <p data-for="mac">Press <kbd>Cmd</kbd>+<kbd>Space</kbd>, type <b>Terminal</b> and press <kbd>Enter</kbd>.</p>
+      <p data-for="linux">Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>, or open <b>Terminal</b> from your apps.</p>
+    </li>
+    <li>
+      <h2>Copy this, paste it there and press Enter</h2>
+      <div class="command"><code id="command"></code><button class="btn btn-ink small" id="copy">Copy</button></div>
+      <p data-mode-only="new">It downloads InsightFlow with its databases built in. There is nothing else to install. This takes about two minutes.</p>
+      <p data-mode-only="back">Your datasets, queries and charts are where you left them. No internet? Run it anyway: InsightFlow opens by itself.</p>
+    </li>
+    <li data-mode-only="new">
+      <h2>Choose where your files go</h2>
+      <p>The terminal asks for a folder. Type one, or just press <kbd>Enter</kbd> for the one it suggests.</p>
+      <pre class="term" aria-hidden="true"><span class="dim">Where should InsightFlow save your files?</span>
+[<span id="exampleFolder"></span>] <i></i></pre>
+    </li>
+    <li>
+      <h2>Test the connection</h2>
+      <p>When the terminal says <b>InsightFlow is running</b>, press this. Leave that window open.</p>
+      <button class="btn btn-accent" id="test">Test connection</button>
+      <div class="result" id="result" role="status" aria-live="polite"></div>
+    </li>
+  </ol>
+</main>
+<script src="/js/connect.js"></script>
+</body>
+</html>

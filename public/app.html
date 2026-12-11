@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsightFlow · SQL workspace</title>
+<meta name="author" content="Hardik Bansal">
+<link rel="icon" type="image/svg+xml" href="/brand/mark-square.svg">
+<link rel="stylesheet" href="/lib/codemirror.css">
+<link rel="stylesheet" href="/lib/show-hint.css">
+<link rel="stylesheet" href="/lib/dialog.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/theme-pro.css">
+<link rel="stylesheet" href="/css/run-button.css">
+<script>
+  // apply the saved theme before first paint
+  try { const t = JSON.parse(localStorage.getItem('if:settings') || '{}').theme; if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="group">
+    <a class="brand" href="/" title="InsightFlow home page"><img src="/brand/mark.svg" alt=""><span>InsightFlow</span></a>
+    <button id="btnRun" class="btn primary" title="Run the statement under the cursor, or the selection (Ctrl+Enter). Run everything: Ctrl+Shift+Enter">
+      <svg viewBox="0 0 24 24" class="i"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span id="runLabel">Run</span></button>
+    <button id="btnStop" class="btn icon hidden" title="Stop the running query"><svg viewBox="0 0 24 24" class="i"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>Stop</button>
+    <button id="btnFormat" class="btn" title="Format SQL (Shift+Alt+F)">Format</button>
+    <span class="sep"></span>
+    <label class="field" title="The data you are working with">
+      <span>Dataset</span><select id="datasetSelect" class="btn select"></select>
+    </label>
+    <label class="field" title="The SQL language you write in. Keywords, suggestions, highlighting and formatting follow it.">
+      <span>Language</span><select id="dialectSelect" class="btn select"></select>
+    </label>
+    <button id="btnViz" class="btn accent" title="Open charts side by side with your query">
+      <svg viewBox="0 0 24 24" class="i"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Visualize Data</button>
+    <button id="btnDash" class="btn" title="Charts you have pinned">Dashboard</button>
+    <a id="btnLearn" class="btn" href="/learn" title="Practise SQL with guided lessons">Learn</a>
+  </div>
+  <div class="group">
+    <span id="saveStatus" class="save-status">Not saved yet</span>
+    <button id="btnSave" class="btn" title="Save your session in this browser (Ctrl+S). It is also backed up automatically.">
+      <svg viewBox="0 0 24 24" class="i"><path d="M5 4h11l3 3v13H5z M8 4v5h7V4 M8 20v-6h8v6" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/></svg>Save</button>
+    <label class="toggle" title="When on, every run is rolled back, so your data never changes">
+      <input type="checkbox" id="safeMode"><span class="track"></span><span>Safe mode</span>
+    </label>
+    <button id="btnImport" class="btn" title="Upload SQL, CSV, JSON or SQLite files">
+      <svg viewBox="0 0 24 24" class="i"><path d="M12 16V4m0 0-5 5m5-5 5 5M4 20h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Import data</button>
+    <button id="btnSettings" class="btn icon" title="Settings"><svg viewBox="0 0 24 24" class="i"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button>
+    <button id="btnTour" class="btn icon" title="Take the tour again"><svg viewBox="0 0 24 24" class="i"><circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.4 2.5c-.6.2-.9.7-.9 1.3v.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></svg></button>
+    <button id="btnTheme" class="btn icon" title="Light / dark theme"><svg viewBox="0 0 24 24" class="i"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+  </div>
+</header>
+
+<main id="layout" class="layout">
+  <!-- LEFT: datasets + explorer -->
+  <aside id="left" class="side left">
+    <section class="panel">
+      <div class="panel-h"><h3>Datasets</h3>
+        <div class="panel-actions">
+          <button id="btnNewDs" class="mini" title="New empty dataset">+ New</button>
+        </div>
+      </div>
+      <ul id="dsList" class="ds-list"></ul>
+    </section>
+    <section class="panel grow">
+      <div class="panel-h"><h3>Explorer</h3>
+        <div class="panel-actions"><button id="btnRefreshSchema" class="mini" title="Refresh">&#x21bb;</button></div>
+      </div>
+      <input id="schemaFilter" class="filter" placeholder="Filter tables and columns…" spellcheck="false">
+      <div id="schemaTree" class="tree"></div>
+      <div id="dsInfo" class="ds-info"></div>
+    </section>
+    <section class="panel history">
+      <div class="panel-h"><h3>History</h3><div class="panel-actions"><button id="btnClearHistory" class="mini" title="Clear history">Clear</button></div></div>
+      <ul id="historyList" class="hist"></ul>
+    </section>
+  </aside>
+  <div class="vsplit" data-split="left" title="Drag to resize"></div>
+
+  <!-- CENTER: editor + results (+ visualization side by side) -->
+  <section id="work" class="work">
+    <div id="queryPane" class="query-pane">
+      <div class="etabs"><div id="editorTabs" class="etab-list"></div><button id="btnNewTab" class="etab-add" title="New query tab (Alt+N)">+</button></div>
+      <div id="editorWrap" class="editor-wrap"><textarea id="editor"></textarea></div>
+      <div id="hsplit" class="hsplit" title="Drag to resize"></div>
+      <div class="results">
+        <div class="rhead">
+          <div id="resultTabs" class="rtabs"></div>
+          <div class="rtools">
+            <input id="gridFilter" class="filter small" placeholder="Search results…" spellcheck="false">
+            <div class="menu-wrap">
+              <button id="btnExport" class="btn small" disabled>Export &#9662;</button>
+              <div id="exportMenu" class="menu hidden">
+                <button data-exp="csv">CSV (.csv)</button>
+                <button data-exp="json">JSON (.json)</button>
+                <button data-exp="ndjson">JSON Lines (.ndjson)</button>
+                <button data-exp="xlsx">Excel (.xlsx)</button>
+                <button data-exp="sql">SQL INSERT statements (.sql)</button>
+                <button data-exp="md">Markdown table (.md)</button>
+                <button data-exp="html">HTML table (.html)</button>
+                <hr><button data-exp="copy">Copy to clipboard</button>
+                <button data-exp="copyjson">Copy as JSON</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="resultBody" class="rbody"><div class="placeholder">Run a query to see results here.<br><small>Ctrl+Enter runs the statement under the cursor · Ctrl+Shift+Enter runs everything</small></div></div>
+        <div class="rfoot"><div id="resultInfo" class="rinfo"></div><div id="pager" class="pager"></div></div>
+      </div>
+    </div>
+    <div id="vizSplit" class="vsplit hidden" data-split="viz" title="Drag to resize"></div>
+    <section id="vizPane" class="viz-pane hidden">
+      <div class="viz-head">
+        <div class="viz-title-row">
+          <button id="btnChartType" class="btn small chart-type-btn" title="Chart type"></button>
+          <label class="toggle small" title="Re-draw the chart as you type your query"><input type="checkbox" id="liveToggle" checked><span class="track"></span><span>Live</span></label>
+          <span id="vizStatus" class="viz-status"></span>
+        </div>
+        <div class="viz-actions">
+          <button id="btnVizConfig" class="btn small" title="Show or hide chart settings">Settings</button>
+          <button id="btnPopout" class="btn small" title="Open the chart in its own window. It keeps updating as you type."><svg viewBox="0 0 24 24" class="i"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Pop out</button>
+          <button id="btnPin" class="btn small" title="Pin this chart to the dashboard">Pin</button>
+          <div class="menu-wrap">
+            <button id="btnVizExport" class="btn small">Download &#9662;</button>
+            <div id="vizExportMenu" class="menu right hidden">
+              <button data-vexp="png">PNG image</button>
+              <button data-vexp="png4">PNG image (high resolution)</button>
+              <button data-vexp="jpg">JPEG image</button>
+              <button data-vexp="svg">SVG vector</button>
+              <button data-vexp="pdf">PDF document</button>
+              <hr>
+              <button data-vexp="csv">Chart data (CSV)</button>
+              <button data-vexp="json">Chart data (JSON)</button>
+              <button data-vexp="html">Interactive HTML</button>
+              <hr><button data-vexp="copy">Copy image</button>
+            </div>
+          </div>
+          <button id="btnVizClose" class="btn small icon" title="Close">&times;</button>
+        </div>
+      </div>
+      <div id="chartGallery" class="gallery hidden"></div>
+      <div class="viz-body">
+        <div id="vizConfig" class="viz-config"></div>
+        <div class="viz-canvas-wrap"><div id="vizCanvas" class="viz-canvas"></div><div id="vizEmpty" class="viz-empty"></div></div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<!-- dashboard overlay -->
+<section id="dashboard" class="dashboard hidden">
+  <div class="dash-head">
+    <div><h2 id="dashTitle">Dashboard</h2><span id="dashSub" class="muted"></span></div>
+    <div class="group">
+      <button id="btnDashRefresh" class="btn small">Refresh all</button>
+      <button id="btnDashPdf" class="btn small">Download PDF</button>
+      <button id="btnDashPng" class="btn small">Download PNG</button>
+      <button id="btnDashClose" class="btn small icon" title="Close">&times;</button>
+    </div>
+  </div>
+  <div id="dashGrid" class="dash-grid"></div>
+</section>
+
+<!-- modal -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="x" aria-label="Close">&times;</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</div>
+<div id="dropOverlay" class="drop-overlay hidden"><div>Drop files to import<br><small>SQL · CSV · TSV · JSON · SQLite</small></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/lib/codemirror.js"></script>
+<script src="/lib/sql.js"></script>
+<script src="/lib/show-hint.js"></script>
+<script src="/lib/matchbrackets.js"></script>
+<script src="/lib/closebrackets.js"></script>
+<script src="/lib/active-line.js"></script>
+<script src="/lib/searchcursor.js"></script>
+<script src="/lib/dialog.js"></script>
+<script src="/lib/search.js"></script>
+<script src="/lib/jump-to-line.js"></script>
+<script src="/lib/placeholder.js"></script>
+<script src="/lib/sql-formatter.min.js"></script>
+<script src="/lib/echarts.min.js"></script>
+<script src="/lib/jspdf.umd.min.js"></script>
+<script src="/js/xlsx.js"></script>
+<script src="/js/tour.js"></script>
+<script src="/js/dialects.js"></script>
+<script src="/js/util.js"></script>
+<script src="/js/editor.js"></script>
+<script src="/js/grid.js"></script>
+<script src="/js/viz.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

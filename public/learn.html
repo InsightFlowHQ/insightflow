@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn SQL · InsightFlow</title>
+<link rel="icon" type="image/svg+xml" href="/brand/mark-square.svg">
+<link rel="stylesheet" href="/lib/codemirror.css">
+<link rel="stylesheet" href="/lib/show-hint.css">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/theme-pro.css">
+<link rel="stylesheet" href="/css/run-button.css">
+<link rel="stylesheet" href="/css/learn.css">
+<script>try { const t = JSON.parse(localStorage.getItem('if:settings') || '{}').theme; if (t) document.documentElement.dataset.theme = t; } catch (_) {}</script>
+</head>
+<body class="learn">
+<header class="topbar">
+  <div class="group">
+    <a class="brand" href="/" title="InsightFlow home page"><img src="/brand/mark.svg" alt=""><span>InsightFlow</span></a>
+    <span class="learn-tag">Learn</span>
+    <button id="btnRun" class="btn primary" title="Run and check your answer (Ctrl+Enter)"><svg viewBox="0 0 24 24" class="i"><path d="M7 5v14l12-7z" fill="currentColor"/></svg><span id="runLabel">Run</span></button>
+    <button id="btnFormat" class="btn" title="Format SQL (Shift+Alt+F)">Format</button>
+    <button id="btnTracks" class="btn" title="All lessons">All lessons</button>
+    <label class="field" title="Write your answers in the SQL language you are learning. They are translated and checked against the lesson."><span>Language</span><select id="dialectSelect" class="btn select"></select></label>
+  </div>
+  <div class="group">
+    <span id="overall" class="overall"></span>
+    <a class="btn" href="/app" title="Your own datasets">Workspace &rarr;</a>
+  </div>
+</header>
+
+<main class="learn-layout" id="layout">
+  <!-- lessons -->
+  <aside class="side left">
+    <section class="panel grow">
+      <div class="panel-h"><h3>Lessons</h3></div>
+      <ul id="trackList" class="track-list"></ul>
+    </section>
+    <section class="panel tables-panel">
+      <div class="panel-h"><h3>Tables</h3><div class="panel-actions"><button id="btnReset" class="mini" title="Reload this lesson's practice data">Reset data</button></div></div>
+      <div id="tableList" class="tree"></div>
+    </section>
+  </aside>
+
+  <!-- editor + results -->
+  <section class="learn-center">
+    <div id="overview" class="overview hidden"></div>
+    <div id="workArea" class="work-area">
+      <div class="editor-wrap"><textarea id="editor"></textarea></div>
+      <div class="results">
+        <div id="checkBanner" class="check-banner hidden"></div>
+        <div id="resultBody" class="rbody"><div class="placeholder">Write your answer above, then press <b>Run</b> (Ctrl+Enter).<br><small>Your SQL runs in practice mode: nothing you do can damage the practice data.</small></div></div>
+        <div class="rfoot"><div id="resultInfo" class="rinfo"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- question -->
+  <aside class="side right">
+    <section class="panel question-card">
+      <div class="q-top">
+        <button id="qPrev" class="nav" title="Previous question (Alt+Left)">&lsaquo;</button>
+        <div class="q-meta"><div id="qTrack" class="q-track"></div><div id="qCount" class="q-count"></div></div>
+        <button id="qNext" class="nav" title="Next question (Alt+Right)">&rsaquo;</button>
+      </div>
+      <div id="qSection" class="q-section"></div>
+      <div id="qText" class="q-text"></div>
+      <div id="qStatus" class="q-status"></div>
+      <div class="q-actions">
+        <button id="btnHint" class="btn small">Hint</button>
+        <button id="btnExpected" class="btn small">Expected output</button>
+        <button id="btnSolution" class="btn small">Solution</button>
+      </div>
+      <div id="qHint" class="q-hint hidden"></div>
+      <div id="qExpected" class="q-expected hidden"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h3>Progress</h3><span id="progText" class="prog-text"></span></div>
+      <div id="dots" class="dots"></div>
+    </section>
+  </aside>
+</main>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="x" aria-label="Close">&times;</button></div><div id="modalBody" class="modal-body"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/lib/codemirror.js"></script>
+<script src="/lib/sql.js"></script>
+<script src="/lib/show-hint.js"></script>
+<script src="/lib/matchbrackets.js"></script>
+<script src="/lib/closebrackets.js"></script>
+<script src="/lib/active-line.js"></script>
+<script src="/lib/placeholder.js"></script>
+<script src="/lib/sql-formatter.min.js"></script>
+<script src="/js/dialects.js"></script>
+<script src="/js/util.js"></script>
+<script src="/js/editor.js"></script>
+<script src="/js/grid.js"></script>
+<script src="/js/learn.js"></script>
+</body>
+</html>

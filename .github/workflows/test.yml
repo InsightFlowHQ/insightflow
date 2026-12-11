@@ -1,0 +1,45 @@
+name: Tests
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['24.12.0', '24']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}', cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run test:learn
+        if: matrix.os == 'ubuntu-latest'
+  # the one-command setup, on computers without Node.js 24
+  install:
+    strategy:
+      fail-fast: false
+      matrix: { os: [ubuntu-latest, macos-latest, windows-latest] }
+    runs-on: ${{ matrix.os }}
+    env: { INSIGHTFLOW_HOME: '${{ github.workspace }}/../if-home', INSIGHTFLOW_DATA: '${{ github.workspace }}/../if-files' }
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os != 'Windows'
+        run: |
+          git archive --format=tar.gz --prefix=app/ -o ../app.tar.gz HEAD
+          export INSIGHTFLOW_SOURCE=$PWD/../app.tar.gz
+          PATH=/usr/bin:/bin:/usr/sbin:/sbin sh public/install.sh > ../log.txt 2>&1 &
+          for i in $(seq 90); do curl -fs http://localhost:8790/api/ping && exit 0; sleep 2; done
+          cat ../log.txt; exit 1
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          git archive --format=zip --prefix=app/ -o ../app.zip HEAD
+          $env:INSIGHTFLOW_SOURCE = (Resolve-Path ../app.zip).Path
+          $p = Start-Process powershell -PassThru -NoNewWindow -ArgumentList '-ExecutionPolicy','Bypass','-Command','Get-Content -Raw public/install.ps1 | iex'
+          foreach ($i in 1..120) { try { Invoke-RestMethod http://localhost:8790/api/ping; exit 0 } catch { Start-Sleep 2 } }
+          exit 1

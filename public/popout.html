@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visualization · InsightFlow</title>
+<link rel="icon" type="image/svg+xml" href="/brand/mark-square.svg">
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="/css/theme-pro.css">
+<link rel="stylesheet" href="/css/popout.css">
+<script>
+  try { const t = JSON.parse(localStorage.getItem('if:settings') || '{}').theme; if (t) document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+</head>
+<body class="popout">
+<header class="pop-head">
+  <div class="pop-title">
+    <img src="/brand/mark.svg" alt="" height="22">
+    <div>
+      <b id="popName">Visualization</b>
+      <span id="popSource" class="pop-source">Waiting for the editor…</span>
+    </div>
+  </div>
+  <div class="pop-actions">
+    <span id="popStatus" class="viz-status"></span>
+    <label class="toggle small" title="Re-draw the chart as you type in the editor"><input type="checkbox" id="popLive" checked><span class="track"></span><span>Live</span></label>
+    <div class="menu-wrap">
+      <button id="popDownload" class="btn small">Download &#9662;</button>
+      <div id="popMenu" class="menu right hidden">
+        <button data-vexp="png">PNG image</button>
+        <button data-vexp="png4">PNG image (high resolution)</button>
+        <button data-vexp="jpg">JPEG image</button>
+        <button data-vexp="svg">SVG vector</button>
+        <button data-vexp="pdf">PDF document</button>
+        <hr>
+        <button data-vexp="csv">Chart data (CSV)</button>
+        <button data-vexp="json">Chart data (JSON)</button>
+        <button data-vexp="html">Interactive HTML</button>
+        <hr><button data-vexp="copy">Copy image</button>
+      </div>
+    </div>
+    <button id="popEditor" class="btn small" title="Switch back to the SQL editor">Back to editor</button>
+  </div>
+</header>
+
+<main class="pop-body">
+  <nav class="pop-types" id="popTypes" aria-label="Chart types"></nav>
+  <section class="pop-stage">
+    <div class="pop-card">
+      <div class="pop-card-head"><h1 id="popChartTitle">Chart</h1><span id="popRows" class="muted"></span></div>
+      <div class="pop-canvas-wrap"><div id="popCanvas" class="pop-canvas"></div><div id="popEmpty" class="viz-empty"></div></div>
+      <div id="popNotes" class="pop-notes"></div>
+    </div>
+  </section>
+  <aside class="pop-settings">
+    <div class="pop-settings-head">Chart settings</div>
+    <div id="popConfig" class="viz-config"></div>
+  </aside>
+</main>
+<div id="popBanner" class="pop-banner hidden"></div>
+
+<!-- elements the shared helpers expect -->
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="modal-head"><h2 id="modalTitle"></h2><button id="modalClose" class="x">&times;</button></div><div id="modalBody" class="modal-body"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/lib/echarts.min.js"></script>
+<script src="/lib/jspdf.umd.min.js"></script>
+<script src="/js/util.js"></script>
+<script src="/js/grid.js"></script>
+<script src="/js/viz.js"></script>
+<script src="/js/popout.js"></script>
+</body>
+</html>
